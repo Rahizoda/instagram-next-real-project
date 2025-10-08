@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+.instaTextLayout {
+  font-family: 'Times New Roman', Times, serif;
+}
+
+
+@theme {
+  --breakpoint-sm: 0px;
+  --breakpoint-md: 510px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+@theme {
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-text-primary: #000000;
+}
+
+.dark {
+  --color-bg: #121212;
+  --color-surface: #1e1e1e;
+  --color-text-primary: #ffffff;
+
+}
+
+/* Контейнер */
+.notfound-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  animation: fadeIn 1.2s ease-in;
+}
+
+/* Қуттии марказӣ */
+.notfound-box {
+  text-align: center;
+  background: white;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.7s ease-out;
+  max-width: 90%;
+  width: 400px;
+}
+
+/* Emoji */
+.emoji {
+  font-size: 64px;
+  margin-bottom: 10px;
+  animation: bounce 1.5s infinite;
+}
+
+/* Сарлавҳа */
+.title {
+  font-size: 72px;
+  color: #ed4956; /* Instagram red */
+  margin-bottom: 10px;
+}
+
+/* Матн */
+.subtitle {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 24px;
+}
+
+/* Тугмаи бозгашт */
+.back-button {
+  display: inline-block;
+  background-color: #3897f0;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #2f77cc;
+  transform: scale(1.05);
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+  .title {
+    font-size: 48px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .back-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+/* 🔥 Аниматсияҳо */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.post-item {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; 
+  overflow: hidden;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.post-item:hover {
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.post-image,
+.post-video {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+.story-bubble {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.story-media {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.story-username {
+  font-size: 12px;
+  margin-top: 4px;
+  text-align: center;
+  color: #000;
+}
+
